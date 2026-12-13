@@ -17,6 +17,9 @@
   <li>upload a finished video that the owner has approved to the owner's own channel, as a private video, with the title, description,
       tags, category, language and audience setting the owner approved;</li>
   <li>set that video's thumbnail to the image the owner approved;</li>
+  <li>when the owner places one of the channel's existing private videos in the queue with a newly approved title, description,
+      tags and thumbnail, instead of uploading the video again: set exactly those, once, while the video is still private and not
+      scheduled, and check them before the video can be scheduled;</li>
   <li>wait until YouTube has processed the video, then check that the video, title, description, thumbnail, privacy and duration match
       what the owner approved;</li>
   <li>only after those checks pass, schedule the video for publication through YouTube's own scheduling, at a time within the owner's
@@ -41,7 +44,8 @@ can hold any video or stop the tool at any time.</p>
 <p>The tool holds two separate authorizations, each for one Google permission:</p>
 <ul>
   <li><code>youtube.upload</code>: to upload videos and set their thumbnails.</li>
-  <li><code>youtube.force-ssl</code>: to check, schedule, comment on and add to a playlist the videos it uploaded, and to keep the
+  <li><code>youtube.force-ssl</code>: to check, schedule, comment on and add to a playlist the videos in the owner's queue, to apply
+      an owner-approved new package to an existing private video in the queue, and to keep the
       series playlists. Google has no narrower
       permission for comments, and the upload permission cannot check or schedule a video after upload.</li>
 </ul>
@@ -51,8 +55,9 @@ channel the owner approved), and blocks every other request before it leaves the
 computer.</p>
 
 <h2>What it never does</h2>
-<p>It never deletes videos, never makes a video public directly (YouTube publishes it at the scheduled time), never changes a video's title
-or thumbnail after upload, and never changes videos it did not upload from the owner's queue. It never replies to, likes, edits,
+<p>It never deletes videos, never makes a video public directly (YouTube publishes it at the scheduled time), never changes the title,
+description, tags or thumbnail of a public or scheduled video, changes them on a private video only to apply a package the owner
+approved for that video, and never changes videos that are not in the owner's queue. It never replies to, likes, edits,
 moderates or pins comments, posts no comment other than the approved information comment, and does not store other people's comments.
 It never renames, reorders or deletes playlists and never removes videos from them. It does not create end screens: YouTube offers no
 way to do that through its API, so the owner adds them by hand.

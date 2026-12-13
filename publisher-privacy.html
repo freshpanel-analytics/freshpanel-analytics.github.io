@@ -9,7 +9,7 @@
 <body>
 <p><a href="publisher.html">← FreshPanel Publisher</a></p>
 <h1>Privacy Policy</h1>
-<p class="muted">Effective date: 13 December 2026</p>
+<p class="muted">Effective date: 14 December 2026</p>
 
 <h2>1. Who we are</h2>
 <p>FreshPanel Publisher ("the tool") is a private desktop tool. It is used only by the owner of one YouTube channel ("the owner"), on
@@ -36,7 +36,11 @@ from FreshPanel Analytics, which has <a href="privacy.html">its own privacy poli
       published video and checks whether that comment already exists; and, if the owner chose a playlist for a video, adds the video
       to that playlist.<br>For series playlists: lists the channel's own playlists and the videos in them; creates one public playlist per
       series, named after the series, when the channel has none for it yet; and adds each published video of that series to it, in
-      story order. Older videos of the channel are added only after the owner has approved them for that series' playlist.</td></tr>
+      story order. Older videos of the channel are added only after the owner has approved them for that series' playlist.<br>For
+      repackaging: when the owner places one of the channel's existing private videos in the queue together with a newly approved
+      package, instead of uploading the video again, the tool may set the owner-approved title, description, tags and thumbnail of an
+      existing private video, once, and then reads them back to check them. It does this only while the video is private and not
+      scheduled, and it never changes the video's privacy, audience setting or file.</td></tr>
 </table>
 <p><strong>What Google grants versus what the tool permits.</strong> Google describes <code>youtube.force-ssl</code> as permission to
 "see, edit, and permanently delete" the account's YouTube videos, ratings, comments and captions. That is what Google's consent screen
@@ -44,7 +48,10 @@ shows, because the scope is not divided further. The tool uses only the operatio
 computer, the tool checks it against a fixed list of allowed requests and blocks everything else. It also checks that the request names
 a video from the owner's publishing queue and, for a comment, that the text is exactly the text the owner approved. A playlist request
 must name the channel's own playlist for that video's series, and a new playlist must carry exactly the series name and description the
-tool registered for it. The tool has no code to delete or rate videos, change titles or thumbnails after upload, edit, reply to,
+tool registered for it. A repackaging request must name a private video the owner adopted into the queue for repackaging and must
+carry exactly the approved title, description and tags (checked by their fingerprints) or exactly the approved thumbnail file; each
+is allowed once per approval. The tool has no code to delete or rate videos, change the title, description, tags or thumbnail of a
+public or scheduled video, or of any video for which the owner has not approved a new package, edit, reply to,
 moderate or pin comments, manage captions, rename, reorder or delete playlists, remove videos from playlists, or change channel
 settings. A request of any of those kinds would be blocked before it reached Google.</p>
 
@@ -52,11 +59,13 @@ settings. A request of any of those kinds would be blocked before it reached Goo
 <p>The tool sends YouTube only what the owner approved: the video file, thumbnail, title, description, tags, the publication time chosen
 within the owner's release rules, the approved comment text, the approved playlist, and for each series playlist its name and a short
 description (the series name, its original title, a short premise, and a request to support the official release). From YouTube it
-receives the IDs, processing and privacy status, scheduled times and publication times of its own uploads, the IDs of the channel's own
+receives the IDs, processing and privacy status, scheduled times and publication times of its own uploads and of the existing videos
+the owner adopted into the queue (for an adopted video also its previous title and length, to confirm that it is the right video),
+and the title, description, tags and thumbnail it set, to check them, the IDs of the channel's own
 information comments, and the IDs, titles and contents of the channel's own playlists.</p>
 <p>To avoid posting a comment twice, it searches the comments on its own uploads for the channel's information comment. Other people's
 comments returned by that search are processed only in memory for that check and are never stored. The tool does not read messages,
-the owner's Google account details, other channels, or videos that it did not upload from the owner's queue.</p>
+the owner's Google account details, other channels, or videos that are not in the owner's queue.</p>
 <p>The tool does not request YouTube Analytics data. To avoid duplicate uploads and to choose publication times, it may read the owner's
 own channel information that FreshPanel Analytics has already stored on the same computer, such as the channel's video list,
 publication times and performance. After a publication it records the new video's ID there, so FreshPanel Analytics can follow the video.</p>
@@ -66,7 +75,9 @@ publication times and performance. After a publication it records the new video'
 publishing queue. That approval, together with the owner's written standing authorization, is the owner's express consent for the tool
 to do the following for that video:</p>
 <ul>
-  <li>upload it as private;</li>
+  <li>upload it as private, or, if the owner adopted one of the channel's existing private videos into the queue with a newly
+      approved package, set that package's title, description, tags and thumbnail once, while the video is still private and not
+      scheduled;</li>
   <li>wait until YouTube has processed it, then check the video, title, description, thumbnail, privacy and duration;</li>
   <li>schedule it, through YouTube's own scheduling, to become public at a time within the owner's release rules;</li>
   <li>post its approved information comment after it is public;</li>
@@ -87,7 +98,7 @@ always takes precedence and is never undone by the tool. Automatic management st
 be stopped at any time with a local stop switch. The tool never deletes videos.</p>
 
 <h2>6. How the information is used and shared</h2>
-<p>The information received from YouTube is used only to confirm that each upload, schedule, comment and playlist addition worked, to
+<p>The information received from YouTube is used only to confirm that each upload, repackaging, schedule, comment and playlist addition worked, to
 avoid doing any of them twice, to keep the queue up to date, and to link each video to the owner's approval record.</p>
 <p><strong>It is shared with one service provider: Anthropic.</strong> The owner runs the tool with Anthropic's AI assistant Claude,
 which the owner has expressly approved to act as the owner's agent. When the assistant runs the tool, its output (for example a
@@ -101,8 +112,9 @@ Google APIs follows the <a href="https://developers.google.com/terms/api-service
 <ul>
   <li><strong>Publishing queue and approval records:</strong> the owner's own approvals (file fingerprints, title, description, tags, the
       approved comment's fingerprint, release rules, holds and the approval time) and, after an upload, the video's ID, status,
-      scheduled time, publication time and the ID of its information comment.</li>
-  <li><strong>Upload progress and log:</strong> the time and result of each upload, schedule, comment and playlist step.</li>
+      scheduled time, publication time and the ID of its information comment; for an adopted video, also its previous title, privacy
+      and length as read when it was adopted.</li>
+  <li><strong>Upload progress and log:</strong> the time and result of each upload, repackaging, schedule, comment and playlist step.</li>
   <li><strong>Series playlist register:</strong> each series' verified name, original title and other known names, the ID of its
       playlist, and which videos were added to it.</li>
   <li><strong>End-screen suggestions:</strong> a list, made from information already stored on the computer, of which end-screen
@@ -117,7 +129,8 @@ Google APIs follows the <a href="https://developers.google.com/terms/api-service
 <table>
   <tr><th>Data</th><th>How long it is kept</th></tr>
   <tr><td>Information received from YouTube: video IDs, upload, processing and privacy status, scheduled and publication times, and the
-      IDs of the channel's own information comments, and the IDs of the series playlists and the videos added to them</td><td>While the owner's authorization remains valid. The tool reconfirms the
+      IDs of the channel's own information comments, the IDs of the series playlists and the videos added to them, and an adopted
+      video's previous title, privacy and length</td><td>While the owner's authorization remains valid. The tool reconfirms the
       authorization every day by a scheduled task, and whenever it is used.</td></tr>
   <tr><td>Assistant history</td><td>Deleted automatically 30 days after the conversation's last activity (the assistant's default setting).</td></tr>
 </table>
