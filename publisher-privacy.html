@@ -34,20 +34,26 @@ from FreshPanel Analytics, which has <a href="privacy.html">its own privacy poli
       <td>For those uploaded videos only: reads their status (privacy, processing, scheduled time); sets or clears their scheduled
       publication time, keeping them private until YouTube itself publishes them at that time; posts one information comment per
       published video and checks whether that comment already exists; and, if the owner chose a playlist for a video, adds the video
-      to that playlist.</td></tr>
+      to that playlist.<br>For series playlists: lists the channel's own playlists and the videos in them; creates one public playlist per
+      series, named after the series, when the channel has none for it yet; and adds each published video of that series to it, in
+      story order. Older videos of the channel are added only after the owner has approved them for that series' playlist.</td></tr>
 </table>
 <p><strong>What Google grants versus what the tool permits.</strong> Google describes <code>youtube.force-ssl</code> as permission to
 "see, edit, and permanently delete" the account's YouTube videos, ratings, comments and captions. That is what Google's consent screen
 shows, because the scope is not divided further. The tool uses only the operations listed above. Before any request leaves the
 computer, the tool checks it against a fixed list of allowed requests and blocks everything else. It also checks that the request names
-a video from the owner's publishing queue and, for a comment, that the text is exactly the text the owner approved. The tool has no code
-to delete or rate videos, change titles or thumbnails after upload, edit, reply to, moderate or pin comments, manage captions, or change
-channel settings. A request of any of those kinds would be blocked before it reached Google.</p>
+a video from the owner's publishing queue and, for a comment, that the text is exactly the text the owner approved. A playlist request
+must name the channel's own playlist for that video's series, and a new playlist must carry exactly the series name and description the
+tool registered for it. The tool has no code to delete or rate videos, change titles or thumbnails after upload, edit, reply to,
+moderate or pin comments, manage captions, rename, reorder or delete playlists, remove videos from playlists, or change channel
+settings. A request of any of those kinds would be blocked before it reached Google.</p>
 
 <h2>4. Information the tool sends and receives</h2>
 <p>The tool sends YouTube only what the owner approved: the video file, thumbnail, title, description, tags, the publication time chosen
-within the owner's release rules, the approved comment text, and the approved playlist. From YouTube it receives the IDs, processing
-and privacy status, scheduled times and publication times of its own uploads, and the IDs of the channel's own information comments.</p>
+within the owner's release rules, the approved comment text, the approved playlist, and for each series playlist its name and a short
+description (the series name, its original title, a short premise, and a request to support the official release). From YouTube it
+receives the IDs, processing and privacy status, scheduled times and publication times of its own uploads, the IDs of the channel's own
+information comments, and the IDs, titles and contents of the channel's own playlists.</p>
 <p>To avoid posting a comment twice, it searches the comments on its own uploads for the channel's information comment. Other people's
 comments returned by that search are processed only in memory for that check and are never stored. The tool does not read messages,
 the owner's Google account details, other channels, or videos that it did not upload from the owner's queue.</p>
@@ -64,8 +70,13 @@ to do the following for that video:</p>
   <li>wait until YouTube has processed it, then check the video, title, description, thumbnail, privacy and duration;</li>
   <li>schedule it, through YouTube's own scheduling, to become public at a time within the owner's release rules;</li>
   <li>post its approved information comment after it is public;</li>
-  <li>add it to its approved playlist.</li>
+  <li>add it to its approved playlist, and to its series' public playlist, in story order (the tool creates that playlist once, if
+      the channel has none for the series yet).</li>
 </ul>
+<p>The tool creates one public playlist per series and never more than one: before creating a playlist it checks the channel's existing
+playlists, including under the series' other names, and reuses a matching one. When it cannot tell which existing playlist is meant, it
+does nothing and leaves the decision to the owner. Videos the channel published before this feature was turned on are added to series
+playlists only after the owner has reviewed and approved a plan for them.</p>
 <p>A video is never scheduled before it has been processed and checked; if any check fails, it stays private and is held for the owner.
 The tool never makes a video public directly: YouTube publishes it at the scheduled time, so publication does not depend on the owner's
 computer being on.</p>
@@ -92,6 +103,10 @@ Google APIs follows the <a href="https://developers.google.com/terms/api-service
       approved comment's fingerprint, release rules, holds and the approval time) and, after an upload, the video's ID, status,
       scheduled time, publication time and the ID of its information comment.</li>
   <li><strong>Upload progress and log:</strong> the time and result of each upload, schedule, comment and playlist step.</li>
+  <li><strong>Series playlist register:</strong> each series' verified name, original title and other known names, the ID of its
+      playlist, and which videos were added to it.</li>
+  <li><strong>End-screen suggestions:</strong> a list, made from information already stored on the computer, of which end-screen
+      elements the owner may add to each video by hand in YouTube Studio. The tool does not create end screens.</li>
   <li><strong>Release plans:</strong> the planned order and times of upcoming releases.</li>
   <li><strong>Assistant history:</strong> the AI assistant keeps a local history of its conversations, which can contain the tool's output.</li>
   <li><strong>Credentials:</strong> the OAuth client and each of the two authorizations are stored encrypted with Windows' user-level data
@@ -102,12 +117,12 @@ Google APIs follows the <a href="https://developers.google.com/terms/api-service
 <table>
   <tr><th>Data</th><th>How long it is kept</th></tr>
   <tr><td>Information received from YouTube: video IDs, upload, processing and privacy status, scheduled and publication times, and the
-      IDs of the channel's own information comments</td><td>While the owner's authorization remains valid. The tool reconfirms the
+      IDs of the channel's own information comments, and the IDs of the series playlists and the videos added to them</td><td>While the owner's authorization remains valid. The tool reconfirms the
       authorization every day by a scheduled task, and whenever it is used.</td></tr>
   <tr><td>Assistant history</td><td>Deleted automatically 30 days after the conversation's last activity (the assistant's default setting).</td></tr>
 </table>
-<p><strong>When access ends</strong>, the information received from YouTube is deleted from the queue, the progress files and the log
-within 30 days. Access can end because it was revoked from the tool, revoked at Google's security settings page, or expired. When the
+<p><strong>When access ends</strong>, the information received from YouTube is deleted from the queue, the progress files, the log,
+the series playlist register and the end-screen suggestions within 30 days. Access can end because it was revoked from the tool, revoked at Google's security settings page, or expired. When the
 owner revokes access from the tool itself, the deletion happens immediately. Network problems and Google service errors never cause
 deletion. The owner's own approval records, files and the videos on the channel are never deleted by the tool.</p>
 

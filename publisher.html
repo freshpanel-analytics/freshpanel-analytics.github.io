@@ -23,6 +23,9 @@
       release rules (or clear that schedule again). YouTube then publishes it at that time, even if the owner's computer is off;</li>
   <li>after the video is public, post one information comment on it with text the owner approved (the series name, its original
       title, the chapters covered, and a request to support the official release), and add it to a playlist the owner chose, if any;</li>
+  <li>keep one public playlist per series: the tool creates one, named after the series, only if the channel has none for it yet
+      (it first looks for an existing one, including under the series' other names), and adds each published video of that series
+      to it in story order. Older videos are added only after the owner approves them;</li>
   <li>check afterwards that each of these steps worked, without repeating any of them.</li>
 </ul>
 
@@ -38,17 +41,21 @@ can hold any video or stop the tool at any time.</p>
 <p>The tool holds two separate authorizations, each for one Google permission:</p>
 <ul>
   <li><code>youtube.upload</code>: to upload videos and set their thumbnails.</li>
-  <li><code>youtube.force-ssl</code>: to check, schedule, comment on and add to a playlist the videos it uploaded. Google has no narrower
+  <li><code>youtube.force-ssl</code>: to check, schedule, comment on and add to a playlist the videos it uploaded, and to keep the
+      series playlists. Google has no narrower
       permission for comments, and the upload permission cannot check or schedule a video after upload.</li>
 </ul>
 <p>Google's consent screen describes <code>youtube.force-ssl</code> broadly, because Google does not divide it further. The tool itself
-allows only the operations listed above, only for videos in the owner's queue, and blocks every other request before it leaves the
+allows only the operations listed above, only for videos in the owner's queue (and, for series playlists, older videos of the
+channel the owner approved), and blocks every other request before it leaves the
 computer.</p>
 
 <h2>What it never does</h2>
 <p>It never deletes videos, never makes a video public directly (YouTube publishes it at the scheduled time), never changes a video's title
 or thumbnail after upload, and never changes videos it did not upload from the owner's queue. It never replies to, likes, edits,
 moderates or pins comments, posts no comment other than the approved information comment, and does not store other people's comments.
+It never renames, reorders or deletes playlists and never removes videos from them. It does not create end screens: YouTube offers no
+way to do that through its API, so the owner adds them by hand.
 It does not change channel settings and does not request analytics from Google.</p>
 
 <h2>A separate tool</h2>
