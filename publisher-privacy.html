@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · FreshPanel Publisher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p><a href="publisher.html">← FreshPanel Publisher</a></p>
+<h1>Privacy Policy</h1>
+<p class="muted">Effective date: 13 December 2026</p>
+
+<h2>1. Who we are</h2>
+<p>FreshPanel Publisher ("the tool") is a private desktop tool. It is used only by the owner of one YouTube channel ("the owner"), on
+the owner's own Windows computer. It is not offered to anyone else and has no other users. It is separate from FreshPanel Analytics,
+which has <a href="privacy.html">its own privacy policy</a>.</p>
+
+<h2>2. YouTube API Services</h2>
+<p>The tool uses YouTube API Services. By using the tool, you agree to be bound by the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your information is described in the
+<a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+
+<h2>3. Information the tool accesses</h2>
+<p><strong>With the owner's authorization</strong>, the tool uses one Google OAuth scope and acts only on the owner's own channel:</p>
+<table>
+  <tr><th>Scope</th><th>What it does</th></tr>
+  <tr><td><code>youtube.upload</code></td><td>Uploads a video file the owner approved, with its approved title, description, tags, category,
+  language and audience setting, always as a private video; and sets that video's approved thumbnail.</td></tr>
+</table>
+<p>The tool sends YouTube only the video, thumbnail and text the owner approved. From YouTube it receives only the new video's ID and its
+upload status. It does not read analytics, comments, messages, the owner's Google account details, other videos, or any other channel.</p>
+
+<h2>4. How the information is used and shared</h2>
+<p>The video ID and upload status are used only to confirm that the upload worked and to link it to the owner's approval record.</p>
+<p><strong>They are shared with one service provider: Anthropic.</strong> The owner runs the tool with Anthropic's AI assistant Claude,
+which the owner has expressly approved to act as the owner's agent. When the assistant runs the tool, its output (for example the new
+video's ID and upload status) is sent to Anthropic to produce the assistant's responses, under the terms and privacy settings of the
+owner's Anthropic account.</p>
+<p>The information is not shared with anyone else, sold, published or used for advertising. The tool's use of information received from
+Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
+
+<h2>5. Where the information is stored</h2>
+<p>Everything the tool stores is on the owner's computer. The tool has no server.</p>
+<ul>
+  <li><strong>Upload queue and approval records:</strong> the owner's own approvals (file fingerprints, title, description, tags, approval
+      time) and, after an upload, the new video's ID and upload status.</li>
+  <li><strong>Upload log:</strong> the time and result of each upload attempt.</li>
+  <li><strong>Assistant history:</strong> the AI assistant keeps a local history of its conversations, which can contain the tool's output.</li>
+  <li><strong>Credentials:</strong> the OAuth authorization is stored encrypted with Windows' user-level data protection (DPAPI), separately
+      from FreshPanel Analytics, and is never displayed or shared.</li>
+</ul>
+
+<h2>6. Retention and deletion</h2>
+<table>
+  <tr><th>Data</th><th>How long it is kept</th></tr>
+  <tr><td>Video IDs and upload status received from YouTube</td><td>While the owner's authorization remains valid. The tool reconfirms the
+      authorization every day by a scheduled task, and whenever it is used.</td></tr>
+  <tr><td>Assistant history</td><td>Deleted automatically 30 days after the conversation's last activity (the assistant's default setting).</td></tr>
+</table>
+<p><strong>When access ends</strong>, whether revoked from the tool, revoked at Google's security settings page, or expired, the video
+IDs and upload status received from YouTube are deleted from the queue and the log within 30 days. Network problems and Google service
+errors never cause deletion. The owner's own approval records, files and the videos on the channel are never deleted by the tool.</p>
+
+<h2>7. Revoking access</h2>
+<p>Access can be revoked at any time from the Google security settings page:
+<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+Revoking FreshPanel Publisher does not affect FreshPanel Analytics, and the other way round. Videos already uploaded stay on the channel.</p>
+
+<h2>8. This website</h2>
+<p>This website has no cookies, analytics, advertising or tracking scripts, and it collects no information. It is hosted on
+GitHub Pages; GitHub may log visitors' IP addresses for security purposes, as described in the
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+<h2>9. Contact</h2>
+<p>Questions or complaints about this policy or the tool: <a href="mailto:mainsmurf37@gmail.com">mainsmurf37@gmail.com</a>.</p>
+
+<h2>10. Changes</h2>
+<p>If the tool's functions or its use of data change, this policy is updated before the change takes effect, and the effective
+date above changes.</p>
+</body>
+</html>
