@@ -4,28 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreshPanel Publisher</title>
-<meta name="description" content="FreshPanel Publisher: a private, single-user desktop tool that uploads the channel owner's own finished videos to their own YouTube channel as private videos.">
+<meta name="description" content="FreshPanel Publisher: a private, single-user desktop tool that uploads, checks and schedules the channel owner's own approved videos on their own YouTube channel.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <h1>FreshPanel Publisher</h1>
-<p class="sub">A private, single-user desktop tool that uploads the channel owner's own finished videos to their own YouTube channel, as private videos.</p>
+<p class="sub">A private, single-user desktop tool that uploads, checks and schedules the channel owner's own approved videos on their own YouTube channel.</p>
 
 <h2>What it does</h2>
 <p>FreshPanel Publisher runs on the channel owner's own computer. With the owner's permission, it uses YouTube API Services to:</p>
 <ul>
-  <li>upload a finished video that the owner has approved to the owner's own channel, with the title, description, tags, category,
-      language and audience setting the owner approved;</li>
-  <li>set that video's thumbnail to the image the owner approved.</li>
+  <li>upload a finished video that the owner has approved to the owner's own channel, as a private video, with the title, description,
+      tags, category, language and audience setting the owner approved;</li>
+  <li>set that video's thumbnail to the image the owner approved;</li>
+  <li>wait until YouTube has processed the video, then check that the video, title, description, thumbnail, privacy and duration match
+      what the owner approved;</li>
+  <li>only after those checks pass, schedule the video for publication through YouTube's own scheduling, at a time within the owner's
+      release rules (or clear that schedule again). YouTube then publishes it at that time, even if the owner's computer is off;</li>
+  <li>after the video is public, post one information comment on it with text the owner approved (the series name, its original
+      title, the chapters covered, and a request to support the official release), and add it to a playlist the owner chose, if any;</li>
+  <li>check afterwards that each of these steps worked, without repeating any of them.</li>
 </ul>
-<p>Every upload is <strong>private</strong>. The owner reviews the video in YouTube Studio and decides there, personally, whether and when it
-becomes public. The tool is used only by the channel owner. It is not offered to anyone else, it has no user accounts, and it is not
-a commercial service.</p>
+
+<h2>Owner approval and automatic management</h2>
+<p>The owner approves every video's final title and thumbnail and places it in the tool's publishing queue. That approval is the owner's
+express consent to upload, schedule and release that video and post its approved comment. No other video is ever touched.</p>
+<p>When the owner turns on automatic management, the tool chooses which approved videos to release next and when. It works within
+limits the owner sets: how many videos may be scheduled ahead, how far ahead, how many per day, the minimum time between releases,
+and the order of a series' parts. Held videos are never scheduled. An owner's change in YouTube Studio always takes precedence. The owner
+can hold any video or stop the tool at any time.</p>
+
+<h2>Permissions</h2>
+<p>The tool holds two separate authorizations, each for one Google permission:</p>
+<ul>
+  <li><code>youtube.upload</code>: to upload videos and set their thumbnails.</li>
+  <li><code>youtube.force-ssl</code>: to check, schedule, comment on and add to a playlist the videos it uploaded. Google has no narrower
+      permission for comments, and the upload permission cannot check or schedule a video after upload.</li>
+</ul>
+<p>Google's consent screen describes <code>youtube.force-ssl</code> broadly, because Google does not divide it further. The tool itself
+allows only the operations listed above, only for videos in the owner's queue, and blocks every other request before it leaves the
+computer.</p>
 
 <h2>What it never does</h2>
-<p>It requests a single permission, to upload videos (<code>youtube.upload</code>). It does not read analytics, delete videos, change
-videos that are already on the channel, publish or schedule videos, or read, post, pin or moderate comments. It does not change channel
-settings.</p>
+<p>It never deletes videos, never makes a video public directly (YouTube publishes it at the scheduled time), never changes a video's title
+or thumbnail after upload, and never changes videos it did not upload from the owner's queue. It never replies to, likes, edits,
+moderates or pins comments, posts no comment other than the approved information comment, and does not store other people's comments.
+It does not change channel settings and does not request analytics from Google.</p>
 
 <h2>A separate tool</h2>
 <p>FreshPanel Publisher is separate from <a href="index.html">FreshPanel Analytics</a>, the owner's read-only analytics tool. Each has its
