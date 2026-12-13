@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · FreshPanel Analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p><a href="index.html">← FreshPanel Analytics</a></p>
+<h1>Privacy Policy</h1>
+<p class="muted">Effective date: 13 December 2026</p>
+
+<h2>1. Who we are</h2>
+<p>FreshPanel Analytics ("the tool") is a private desktop tool. It is used only by the owner of one YouTube channel ("the owner"),
+on the owner's own Windows computer. It is not offered to anyone else and has no other users.</p>
+
+<h2>2. YouTube API Services</h2>
+<p>The tool uses YouTube API Services. By using the tool, you agree to be bound by the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your information is described in the
+<a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+
+<h2>3. Information the tool accesses</h2>
+<p><strong>With the owner's authorization</strong>, the tool uses three read-only Google OAuth scopes and accesses only the owner's
+own channel:</p>
+<table>
+  <tr><th>Scope</th><th>What it reads</th></tr>
+  <tr><td><code>youtube.readonly</code></td><td>Channel and video information: titles, descriptions, publish dates, durations, privacy status and public counts.</td></tr>
+  <tr><td><code>yt-analytics.readonly</code></td><td>YouTube Analytics and Reporting data: views, watch time, audience retention, traffic sources, devices, playback locations, subscriber changes, thumbnail impressions and click-through rate.</td></tr>
+  <tr><td><code>yt-analytics-monetary.readonly</code></td><td>Revenue reports, where YouTube provides them.</td></tr>
+</table>
+<p><strong>Without authorization</strong>, the tool may run public YouTube searches for a topic and read the public
+statistics of the videos found (for example view counts and publish dates of other channels' videos).</p>
+<p>The tool does not access comments, messages, the owner's Google account details, or any channel other than the owner's.
+YouTube Analytics data is aggregated by YouTube and does not identify individual viewers.</p>
+
+<h2>4. How the information is used and shared</h2>
+<p>The information is used only to analyse the owner's channel and to plan the owner's own videos.</p>
+<p><strong>It is shared with one service provider: Anthropic.</strong> The owner runs the tool and analyses its results with
+Anthropic's AI assistant Claude, which the owner has expressly approved to act as the owner's agent. When the assistant runs a
+command or reads a stored file, the output (which can include channel figures, video titles and report excerpts) is sent to
+Anthropic to produce the assistant's responses. Anthropic handles it under the terms and privacy settings of the owner's Anthropic
+account. The tool itself has no control over how long Anthropic keeps it.</p>
+<p>The information is not shared with anyone else. It is not sold, rented, published or used for advertising, and it is shown only
+to the owner. The tool's use of information received from Google APIs follows the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
+
+<h2>5. Where the information is stored</h2>
+<p>Everything the tool stores is on the owner's computer. The tool has no server, and these folders are not synchronised to any
+cloud service or included in any backup.</p>
+<ul>
+  <li><strong>Database:</strong> a local database of the data listed in section 3.</li>
+  <li><strong>Cached reports:</strong> compressed copies of downloaded YouTube Reporting files.</li>
+  <li><strong>Exports and derived reports:</strong> tables, charts and written analyses produced from the data, for example a channel audit report.</li>
+  <li><strong>Planning notes:</strong> short summary figures copied into the owner's planning notes and the assistant's notes, for example "one video produced most new subscribers". Each such line is marked so the tool can find and delete it.</li>
+  <li><strong>Assistant history:</strong> the AI assistant keeps a local history of its conversations, which can contain command output.</li>
+  <li><strong>Credentials:</strong> the OAuth authorization is stored encrypted with Windows' user-level data protection (DPAPI) and is never displayed or shared.</li>
+</ul>
+
+<h2>6. Retention and deletion</h2>
+<table>
+  <tr><th>Data</th><th>How long it is kept</th></tr>
+  <tr><td>YouTube Analytics and Reporting data</td><td>While the owner's authorization remains valid. The tool reconfirms the authorization every day by a scheduled maintenance task, and whenever it is used.</td></tr>
+  <tr><td>Video titles, descriptions and other channel information</td><td>Refreshed, or deleted, at least every 30 days.</td></tr>
+  <tr><td>Other channels' public statistics (section 3)</td><td>Deleted automatically after 30 days.</td></tr>
+  <tr><td>Assistant history</td><td>Deleted automatically 30 days after the conversation's last activity (the assistant's default setting).</td></tr>
+</table>
+<p><strong>When access ends, the stored YouTube data is deleted automatically:</strong></p>
+<ul>
+  <li><strong>Revoked from the tool:</strong> the authorization is revoked at Google immediately, and all stored YouTube data is deleted within 7 days.</li>
+  <li><strong>Revoked at Google's security settings page, or expired:</strong> the tool checks every day whether Google still accepts
+      the authorization. Once Google has refused it twice, at least 6 hours apart, the owner is warned each time the tool runs, and the
+      stored YouTube data is deleted within 30 days of the first refusal unless the owner renews the authorization. Network problems
+      and Google service errors never cause deletion.</li>
+</ul>
+<p>Deletion covers the database, cached reports, exports, derived reports and the marked lines in planning notes. It never touches
+the owner's videos, thumbnails, production files, or notes and research that did not come from YouTube API Services. Copies already
+sent to Anthropic (section 4) are not held by the tool and are deleted under the owner's Anthropic account terms. The owner can
+also delete all stored YouTube data at any time with the tool's purge command.</p>
+
+<h2>7. Revoking access</h2>
+<p>Access can be revoked at any time from the Google security settings page:
+<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+Section 6 explains what happens to the stored data.</p>
+
+<h2>8. This website</h2>
+<p>This website has no cookies, analytics, advertising or tracking scripts, and it collects no information. It is hosted on
+GitHub Pages; GitHub may log visitors' IP addresses for security purposes, as described in the
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
+<h2>9. Contact</h2>
+<p>Questions or complaints about this policy or the tool: <a href="mailto:mainsmurf37@gmail.com">mainsmurf37@gmail.com</a>.</p>
+
+<h2>10. Changes</h2>
+<p>If the tool's functions or its use of data change, this policy is updated before the change takes effect, and the effective
+date above changes. New uses of authorized data need the owner's new consent.</p>
+</body>
+</html>
