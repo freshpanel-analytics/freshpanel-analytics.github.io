@@ -26,6 +26,10 @@
       release rules (or clear that schedule again). YouTube then publishes it at that time, even if the owner's computer is off;</li>
   <li>after the video is public, post one information comment on it with text the owner approved (the series name, its original
       title, the chapters covered, and a request to support the official release), and add it to a playlist the owner chose, if any;</li>
+  <li>add the owner-approved English subtitle file to a new video from the queue while it is still private, once, and only if the
+      video has no English subtitles of its own yet; then check that YouTube has processed it;</li>
+  <li>make a single change the owner asks for by name, once: a new title or thumbnail for a video, one line added to the end of a
+      private video's description, or a playlist made private;</li>
   <li>keep one public playlist per series: the tool creates one, named after the series, only if the channel has none for it yet
       (it first looks for an existing one, including under the series' other names), and adds each published video of that series
       to it in story order. Older videos are added only after the owner approves them;</li>
@@ -45,19 +49,19 @@ can hold any video or stop the tool at any time.</p>
 <ul>
   <li><code>youtube.upload</code>: to upload videos and set their thumbnails.</li>
   <li><code>youtube.force-ssl</code>: to check, schedule, comment on and add to a playlist the videos in the owner's queue, to apply
-      an owner-approved new package to an existing private video in the queue, and to keep the
-      series playlists. Google has no narrower
+      an owner-approved new package to an existing private video in the queue, to add the approved English subtitles to a new video,
+      to make single changes the owner asks for by name, and to keep the series playlists. Google has no narrower
       permission for comments, and the upload permission cannot check or schedule a video after upload.</li>
 </ul>
 <p>Google's consent screen describes <code>youtube.force-ssl</code> broadly, because Google does not divide it further. The tool itself
-allows only the operations listed above, only for videos in the owner's queue (and, for series playlists, older videos of the
-channel the owner approved), and blocks every other request before it leaves the
+allows only the operations listed above, only for videos in the owner's queue (and, for series playlists and single changes, other videos of the
+channel the owner named or approved), and blocks every other request before it leaves the
 computer.</p>
 
 <h2>What it never does</h2>
-<p>It never deletes videos, never makes a video public directly (YouTube publishes it at the scheduled time), never changes the title,
-description, tags or thumbnail of a public or scheduled video, changes them on a private video only to apply a package the owner
-approved for that video, and never changes videos that are not in the owner's queue. It never replies to, likes, edits,
+<p>It never deletes videos, never makes a video public directly (YouTube publishes it at the scheduled time), never changes a title,
+description or thumbnail without the owner's approval for that video, never changes the tags of a public or scheduled video, and never
+changes, replaces or deletes existing subtitles. It never replies to, likes, edits,
 moderates or pins comments, posts no comment other than the approved information comment, and does not store other people's comments.
 It never renames, reorders or deletes playlists and never removes videos from them. It does not create end screens: YouTube offers no
 way to do that through its API, so the owner adds them by hand.

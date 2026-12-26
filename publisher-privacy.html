@@ -9,7 +9,7 @@
 <body>
 <p><a href="publisher.html">← FreshPanel Publisher</a></p>
 <h1>Privacy Policy</h1>
-<p class="muted">Effective date: 14 December 2026</p>
+<p class="muted">Effective date: 25 December 2026</p>
 
 <h2>1. Who we are</h2>
 <p>FreshPanel Publisher ("the tool") is a private desktop tool. It is used only by the owner of one YouTube channel ("the owner"), on
@@ -40,7 +40,13 @@ from FreshPanel Analytics, which has <a href="privacy.html">its own privacy poli
       repackaging: when the owner places one of the channel's existing private videos in the queue together with a newly approved
       package, instead of uploading the video again, the tool may set the owner-approved title, description, tags and thumbnail of an
       existing private video, once, and then reads them back to check them. It does this only while the video is private and not
-      scheduled, and it never changes the video's privacy, audience setting or file.</td></tr>
+      scheduled, and it never changes the video's privacy, audience setting or file.<br>For English subtitles: for a new video in the
+      queue that has been checked and is still private, lists the video's caption tracks and, only if it has no English subtitles of
+      its own yet, uploads the one subtitle file the owner approved with that video, then lists the tracks again to check that YouTube
+      has processed it. It never changes, replaces, downloads or deletes a caption track.<br>For single changes the owner asks for: when
+      the owner instructs the tool to change the title or the thumbnail of a named video (which may be public or scheduled), to add one
+      line to the end of a private video's description, or to make a named playlist private, the tool makes exactly that change once,
+      under an authorization that names the video or playlist and the approved content, expires, and is closed after use.</td></tr>
 </table>
 <p><strong>What Google grants versus what the tool permits.</strong> Google describes <code>youtube.force-ssl</code> as permission to
 "see, edit, and permanently delete" the account's YouTube videos, ratings, comments and captions. That is what Google's consent screen
@@ -50,19 +56,21 @@ a video from the owner's publishing queue and, for a comment, that the text is e
 must name the channel's own playlist for that video's series, and a new playlist must carry exactly the series name and description the
 tool registered for it. A repackaging request must name a private video the owner adopted into the queue for repackaging and must
 carry exactly the approved title, description and tags (checked by their fingerprints) or exactly the approved thumbnail file; each
-is allowed once per approval. The tool has no code to delete or rate videos, change the title, description, tags or thumbnail of a
-public or scheduled video, or of any video for which the owner has not approved a new package, edit, reply to,
-moderate or pin comments, manage captions, rename, reorder or delete playlists, remove videos from playlists, or change channel
+is allowed once per approval. A subtitle upload must name a queue video with an approved subtitle file and must carry exactly that file
+(checked by its fingerprint). A single change must match its open one-time authorization exactly. The tool has no code to delete or rate videos, change the tags or category of a
+public or scheduled video, change a title, description or thumbnail that the owner has not approved for that video, edit, reply to,
+moderate or pin comments, change, replace, download or delete captions, rename, reorder or delete playlists, remove videos from playlists, or change channel
 settings. A request of any of those kinds would be blocked before it reached Google.</p>
 
 <h2>4. Information the tool sends and receives</h2>
 <p>The tool sends YouTube only what the owner approved: the video file, thumbnail, title, description, tags, the publication time chosen
-within the owner's release rules, the approved comment text, the approved playlist, and for each series playlist its name and a short
+within the owner's release rules, the approved comment text, the approved subtitle file, the approved playlist, and for each series playlist its name and a short
 description (the series name, its original title, a short premise, and a request to support the official release). From YouTube it
 receives the IDs, processing and privacy status, scheduled times and publication times of its own uploads and of the existing videos
 the owner adopted into the queue (for an adopted video also its previous title and length, to confirm that it is the right video),
 and the title, description, tags and thumbnail it set, to check them, the IDs of the channel's own
-information comments, and the IDs, titles and contents of the channel's own playlists.</p>
+information comments, the IDs, languages, types and processing status of the caption tracks on videos with an approved subtitle file, and the IDs,
+titles and contents of the channel's own playlists.</p>
 <p>To avoid posting a comment twice, it searches the comments on its own uploads for the channel's information comment. Other people's
 comments returned by that search are processed only in memory for that check and are never stored. The tool does not read messages,
 the owner's Google account details, other channels, or videos that are not in the owner's queue.</p>
